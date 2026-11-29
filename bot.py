@@ -266,8 +266,8 @@ def format_ride_card(ride: dict, from_id: str, to_id: str, date: str) -> str:
         b = ride["bus"]
         bus_name = f" _{b.get('mark', '')} {b.get('model', '')}_".strip()
 
-    ride_id = ride.get("rideId") or ride.get("id", "")
-    book_url = f"https://atlasbus.by/booking/{ride_id}?passengers=1&from={from_id}&to={to_id}&date={date}&pickup=&discharge="
+    ride_id = ride.get("id") or ride.get("rideId", "")
+    book_url = f"https://atlasbus.by/booking/{ride_id}?passengers=1&from={from_id}&to={to_id}&date={date}"
 
     seats_text = f"🔥 *{seats} мест*" if seats > 1 else "⚡️ *1 МЕСТО!*"
     return (
